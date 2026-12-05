@@ -1,0 +1,2410 @@
+/* =========================================================
+   SOJOURN – Home page styles
+   (top bar and side bar live in shell.css, shared with the map)
+   Sections: 1 Base | 2 Greeting | 3 Photo banner | 4 Card grid
+             5 Must-see | 6 Sunset and weather | 7 Calendar
+             8 Around you | 9 Trips | 10 Budget | 11 Explore
+             12 Tips | 13 Reviews | 14 Interests sheet
+             15 Toast and footer | 16 Responsive | 17 Accessibility
+   ========================================================= */
+
+
+/* ---------- 1. BASE ---------- */
+
+:root {
+  --orange: #FF8A3D;
+  --orange-soft: #FFA25C;
+  --orange-deep: #F2701D;
+  --peach: #FFE9D6;
+  --cream: #FFF8F1;
+  --ink: #2A1B10;
+  --muted: #7A6657;
+  --line: #F3E3D3;
+  --green: #1F7D4B;
+
+  --display: 'Sora', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-padding-top: 84px;
+  scroll-behavior: smooth;
+}
+
+body.home-page {
+  min-height: 100svh;
+  font-family: var(--body);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+svg.i {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 14px;
+  font: 700 0.95rem var(--body);
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-orange {
+  background: linear-gradient(135deg, var(--orange-soft), var(--orange-deep));
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(242, 112, 29, 0.28);
+}
+
+.btn-orange:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-ghost {
+  padding: 9px 18px;
+  border: 1.5px solid #F0DFCF;
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--orange-soft);
+  background: var(--cream);
+}
+
+.text-link {
+  flex: none;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--orange-deep);
+}
+
+.text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.home-wrap {
+  width: min(1320px, 100%);
+  margin-inline: auto;
+  padding: 26px clamp(16px, 2.4vw, 32px) 48px;
+}
+
+
+/* ---------- 2. GREETING ---------- */
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.hello {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  /* warm sunset gradient, same colours as the brand */
+  background: linear-gradient(90deg, #E5611A 0%, #FF8A3D 55%, #FFA25C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.moment {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.moment b {
+  color: var(--ink);
+}
+
+.head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.chip-btn:hover {
+  border-color: var(--orange-soft);
+  color: var(--orange-deep);
+}
+
+.chip-btn .i {
+  width: 17px;
+  height: 17px;
+  color: var(--orange-deep);
+}
+
+
+/* ---------- 3. PHOTO BANNER ---------- */
+
+.hero {
+  position: relative;
+  height: clamp(300px, 36vw, 420px);
+  overflow: hidden;
+  border-radius: 28px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 15% 10%, #FFC08A 0, transparent 45%),
+    linear-gradient(160deg, #FFA25C, #FF8A3D 55%, #F2701D);
+}
+
+.hero-slides,
+.hero-slide,
+.hero-empty {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-empty svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 72%;
+}
+
+.hero-slide {
+  margin: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.hero-slide.on {
+  opacity: 1;
+}
+
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-slide.on img {
+  animation: drift 10s ease-out forwards;
+}
+
+/* A very slow, small zoom so your photos stay sharp */
+@keyframes drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.04);
+  }
+}
+
+/* Shade so white text is always readable */
+/* Soft shade behind the text so it is readable on bright photos:
+   strongest at the bottom left where the title sits, clear elsewhere */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(18, 9, 3, 0.35) 0%, transparent 26%),
+    radial-gradient(ellipse 75% 85% at 0% 100%, rgba(18, 9, 3, 0.62) 0%, rgba(18, 9, 3, 0.2) 55%, transparent 80%),
+    linear-gradient(0deg, rgba(18, 9, 3, 0.55) 0%, rgba(18, 9, 3, 0.12) 45%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-text,
+.hero-loc,
+.hero-credit {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+.hero-loc {
+  position: absolute;
+  z-index: 3;
+  top: 22px;
+  right: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.hero-loc .i {
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(18, 9, 3, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.hero-text {
+  position: absolute;
+  z-index: 3;
+  left: 28px;
+  bottom: 26px;
+  max-width: min(560px, 62%);
+}
+
+.hero-tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--orange);
+  font-weight: 700;
+  font-size: 0.76rem;
+}
+
+.hero h2 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.hero-text p {
+  margin-top: 8px;
+  max-width: 48ch;
+  font-size: 1rem;
+  opacity: 0.95;
+}
+
+.hero-actions {
+  position: absolute;
+  z-index: 3;
+  right: 22px;
+  bottom: 24px;
+  display: flex;
+  gap: 8px;
+}
+
+.glass-btn {
+  text-shadow: none;
+  white-space: nowrap;
+  height: 42px;
+  min-width: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 12px;
+  background: rgba(18, 9, 3, 0.28);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.glass-btn:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.glass-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.glass-btn.on svg {
+  fill: #F5B400;
+  stroke: #F5B400;
+}
+
+.glass-btn.wide {
+  padding: 0 16px;
+}
+
+.hero-credit {
+  position: absolute;
+  z-index: 3;
+  right: 24px;
+  bottom: 6px;
+  font-size: 0.64rem;
+  opacity: 0.8;
+}
+
+
+/* ---------- 4. CARD GRID ---------- */
+
+.bento {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.12fr);
+  grid-template-areas:
+    "must   sunset  weather dates"
+    "must   around  around  trips"
+    "budget budget  tips    tips";
+  gap: 16px;
+}
+
+.card {
+  min-width: 0;
+  padding: 22px;
+  border-radius: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.card h2,
+.section-head h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.08rem;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.card-sub {
+  margin-top: 3px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+
+/* ---------- 5. MUST-SEE ---------- */
+
+.must {
+  grid-area: must;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 14px;
+}
+
+/* The list scrolls inside the card, so it never makes the row taller */
+.must-scroll {
+  position: relative;
+  flex: 1;
+  min-height: 420px;
+  margin-top: 14px;
+}
+
+.must-list {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  scroll-snap-type: y proximity;
+  scrollbar-width: thin;
+  scrollbar-color: #F0DFCF transparent;
+}
+
+.mcard {
+  position: relative;
+  flex: none;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 18px;
+  color: #fff;
+  scroll-snap-align: start;
+  background: linear-gradient(160deg, #FF9B52, #C9541E);
+}
+
+.mcard > a {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px;
+}
+
+.mcard img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.mcard:hover img {
+  transform: scale(1.05);
+}
+
+.mcard > a::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(18, 9, 3, 0.25) 0%, transparent 25%),
+    linear-gradient(180deg, transparent 30%, rgba(18, 9, 3, 0.55) 62%, rgba(18, 9, 3, 0.85) 100%);
+}
+
+.mcard-body,
+.mcard-credit {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 3px 12px rgba(0, 0, 0, 0.3);
+}
+
+.mcard-body {
+  position: relative;
+  z-index: 2;
+}
+
+.mcard-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.mcard-tags span {
+  padding: 2px 9px;
+  border-radius: 999px;
+  text-shadow: none;
+  background: rgba(18, 9, 3, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-weight: 700;
+  font-size: 0.68rem;
+}
+
+.mcard-tags span.season {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+.mcard h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.mcard p {
+  margin-top: 2px;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  opacity: 0.92;
+}
+
+.mcard-count {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(20, 10, 3, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.mcard-count svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.mcard-count.on svg {
+  fill: #F5B400;
+  stroke: #F5B400;
+}
+
+.mcard-credit {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  max-width: 55%;
+  font-size: 0.62rem;
+  opacity: 0.8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Shown when there is no photo: a drawn icon */
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.fallback svg {
+  width: 42px;
+  height: 42px;
+  stroke-width: 1.6;
+}
+
+
+/* ---------- 6. SUNSET AND WEATHER ---------- */
+
+/* Sunset: a soft half sun melting into the card, like a postcard */
+
+.sunset {
+  grid-area: sunset;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding-top: 0;
+  background: linear-gradient(180deg, #FFF6EE 0%, #FFFFFF 62%);
+}
+
+.sun-stage {
+  position: relative;
+  height: 118px;
+  margin: 0 -22px 10px;
+  overflow: hidden;
+  /* the sun melts into the card instead of ending on a hard line */
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+}
+
+.sun-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -60px;
+  width: 300px;
+  height: 200px;
+  margin-left: -150px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 170, 110, 0.35), rgba(255, 210, 170, 0));
+}
+
+.sun {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 168px;
+  height: 168px;
+  margin-left: -84px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FF8A3D 0%, #FFA463 38%, #FFC9A0 62%, rgba(255, 236, 222, 0) 86%);
+  transform: translateY(var(--sun-y, 40%));
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 1s;
+}
+
+.sunset h2 {
+  font-size: 1.05rem;
+}
+
+.sunset .card-sub b {
+  color: var(--ink);
+}
+
+.sun-extra {
+  white-space: nowrap;
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--peach);
+  color: var(--orange-deep);
+  font-weight: 700;
+  font-size: 0.76rem;
+}
+
+.sun-extra:empty {
+  display: none;
+}
+
+/* Weather: big quiet number over a drawn sky */
+
+.weather {
+  grid-area: weather;
+  position: relative;
+  overflow: hidden;
+  min-height: 236px;
+  text-align: center;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7F2EE 100%);
+}
+
+.weather.is-clear { background: linear-gradient(180deg, #FFFFFF 0%, #FFF1E4 100%); }
+.weather.is-wet { background: linear-gradient(180deg, #FFFFFF 0%, #EEEAE8 100%); }
+.weather.is-night { background: linear-gradient(180deg, #FFFFFF 0%, #EFEBF2 100%); }
+
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sky svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Clouds drift slowly */
+.sky .drift-a {
+  animation: cloud-a 18s ease-in-out infinite alternate;
+}
+
+.sky .drift-b {
+  animation: cloud-b 24s ease-in-out infinite alternate;
+}
+
+@keyframes cloud-a {
+  to {
+    transform: translateX(14px);
+  }
+}
+
+@keyframes cloud-b {
+  to {
+    transform: translateX(-18px);
+  }
+}
+
+.weather-text,
+.weather-temp,
+.weather-range {
+  position: relative;
+  z-index: 1;
+}
+
+.weather h2 {
+  font-size: 1.05rem;
+}
+
+.weather-temp {
+  margin-top: 4px;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: 4.4rem;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  color: #B5A89E;
+  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.9);
+}
+
+.weather-range {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+
+/* ---------- 7. CALENDAR ---------- */
+
+.dates {
+  grid-area: dates;
+  display: flex;
+  flex-direction: column;
+}
+
+.cal {
+  margin-top: 14px;
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.cal-head strong {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.96rem;
+}
+
+.cal-nav {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+}
+
+.cal-nav:hover:not(:disabled) {
+  background: var(--cream);
+}
+
+.cal-nav:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.cal-nav .i {
+  width: 18px;
+  height: 18px;
+}
+
+.cal-week,
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+
+.cal-week span {
+  padding: 6px 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #B3A296;
+}
+
+.cal-grid {
+  row-gap: 4px;
+}
+
+.cal-day {
+  position: relative;
+  height: 40px;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.cal-day span {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0 auto;
+  border-radius: 50%;
+  transition: background 0.15s;
+}
+
+.cal-day:hover:not(:disabled) span {
+  background: var(--peach);
+}
+
+.cal-day:disabled {
+  color: #D8CABE;
+  cursor: default;
+}
+
+.cal-day.is-today span {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+/* Orange band that gets stronger toward the last day, like a sunset */
+.cal-day.in::before,
+.cal-day.start.has-end::before,
+.cal-day.end::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  background: linear-gradient(90deg, rgba(255, 162, 92, var(--a1, 0.2)), rgba(255, 138, 61, var(--a2, 0.35)));
+}
+
+.cal-day.start.has-end::before {
+  left: 50%;
+}
+
+.cal-day.end::before {
+  right: 50%;
+}
+
+.cal-day.start span,
+.cal-day.end span {
+  background: var(--orange);
+  color: #fff;
+  font-weight: 800;
+}
+
+.dates-foot {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.dates-summary {
+  margin-bottom: 10px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.dates-summary.ready {
+  color: var(--ink);
+}
+
+.stepper-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+}
+
+.stepper button {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(150, 60, 0, 0.1);
+}
+
+.stepper button:hover {
+  color: var(--orange-deep);
+}
+
+.stepper output {
+  min-width: 26px;
+  text-align: center;
+  font-weight: 800;
+}
+
+
+/* ---------- 8. AROUND YOU ---------- */
+
+.around {
+  grid-area: around;
+}
+
+.mini-map {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+  border-radius: 16px;
+  background:
+    linear-gradient(rgba(242, 112, 29, 0.07) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(242, 112, 29, 0.07) 2px, transparent 2px),
+    #FFF4EA;
+  background-size: 34px 22px;
+}
+
+#miniMap {
+  position: absolute;
+  inset: 0;
+}
+
+.mini-map-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.map-pin {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--orange-deep);
+  color: #fff;
+  font: 800 0.75rem var(--body);
+  box-shadow: 0 0 0 3px #fff, 0 6px 12px rgba(42, 27, 16, 0.25);
+}
+
+.near-table {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.near-table th {
+  padding: 8px 6px;
+  text-align: left;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #B3A296;
+  border-bottom: 1px solid var(--line);
+}
+
+.near-table td {
+  padding: 9px 6px;
+  border-bottom: 1px solid #F8EEE5;
+  vertical-align: middle;
+}
+
+.near-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.near-table tbody tr {
+  cursor: pointer;
+}
+
+.near-table tbody tr:hover td {
+  background: var(--cream);
+}
+
+.near-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.near-num {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--orange-deep);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.near-table a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.near-subway {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--cream);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.near-subway:empty {
+  display: none;
+}
+
+.near-subway b {
+  color: var(--ink);
+}
+
+.bullets {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.bullet {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.66rem;
+  color: #fff;
+  line-height: 1;
+}
+
+
+/* ---------- 9. TRIPS ---------- */
+
+.trips {
+  grid-area: trips;
+}
+
+.toggle-pill {
+  display: inline-flex;
+  flex: none;
+  padding: 4px;
+  border-radius: 12px;
+  background: #F6EEE6;
+}
+
+.toggle-pill button {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.toggle-pill button[aria-selected="true"] {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 3px 10px rgba(42, 27, 16, 0.1);
+}
+
+.trip-list {
+  list-style: none;
+}
+
+.trip {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+}
+
+.trip + .trip {
+  border-top: 1px solid var(--line);
+}
+
+.trip-photo {
+  position: relative;
+  width: 108px;
+  height: 92px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(150deg, #FFB27A, #E5611A);
+}
+
+.trip-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trip-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.trip-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.trip-title {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.trip-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.trip-line .i {
+  width: 16px;
+  height: 16px;
+}
+
+.trip-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.trip-status {
+  white-space: nowrap;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--peach);
+  color: var(--orange-deep);
+  font-weight: 800;
+  font-size: 0.72rem;
+}
+
+.trip-status.now {
+  background: #E8F7EE;
+  color: var(--green);
+}
+
+.trip-status.past {
+  background: #F2ECE6;
+  color: var(--muted);
+}
+
+.trip-cost {
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.trip-cost small {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.trip-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: var(--cream);
+  color: var(--orange-deep);
+}
+
+.icon-btn .i {
+  width: 17px;
+  height: 17px;
+}
+
+.trip-empty {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--cream);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.trip-empty .i {
+  width: 36px;
+  height: 36px;
+  color: var(--orange-soft);
+}
+
+
+/* ---------- 10. BUDGET ---------- */
+
+.budget {
+  grid-area: budget;
+}
+
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.segmented button {
+  padding: 8px 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.segmented button:hover {
+  border-color: var(--orange-soft);
+}
+
+.segmented button[aria-checked="true"] {
+  border-color: var(--orange);
+  background: var(--peach);
+  color: var(--orange-deep);
+}
+
+.style-note {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.budget-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+  margin-top: 14px;
+}
+
+.b-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 8px 8px 14px;
+  border-radius: 14px;
+  background: var(--cream);
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.select {
+  max-width: 150px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font: 600 0.84rem var(--body);
+}
+
+.money-input {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: 100px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--muted);
+}
+
+.money-input input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: 700 0.88rem var(--body);
+  color: var(--ink);
+}
+
+.money-input:focus-within,
+.select:focus-visible {
+  border-color: var(--orange);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 138, 61, 0.18);
+}
+
+.budget-result {
+  margin-top: 14px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 100% 0%, #FFC08A 0, transparent 45%),
+    linear-gradient(150deg, #FF9446, #E9631A);
+}
+
+.result-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.result-label {
+  font-weight: 700;
+  font-size: 0.84rem;
+  opacity: 0.92;
+}
+
+.result-total {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 2.3rem;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.result-split {
+  max-width: 24ch;
+  text-align: right;
+  font-size: 0.84rem;
+  font-weight: 600;
+  opacity: 0.95;
+}
+
+.stack {
+  display: flex;
+  height: 10px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.stack span {
+  height: 100%;
+  transition: width 0.5s ease;
+}
+
+.stack span + span {
+  border-left: 2px solid rgba(233, 99, 26, 0.9);
+}
+
+.legend {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.legend li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 0.76rem;
+}
+
+.legend i {
+  width: 10px;
+  height: 10px;
+  margin-top: 4px;
+  flex: none;
+  border-radius: 3px;
+}
+
+.legend b {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.legend span {
+  opacity: 0.9;
+}
+
+.result-note {
+  margin-top: 10px;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+
+/* ---------- 11. EXPLORE ---------- */
+
+.section {
+  margin-top: 36px;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.section-head h2 {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.tabs-line {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+
+.tabs-line::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs-line button {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 2px 12px;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tabs-line button .i {
+  width: 17px;
+  height: 17px;
+}
+
+.tabs-line button:hover {
+  color: var(--ink);
+}
+
+.tabs-line button[aria-selected="true"] {
+  color: var(--orange-deep);
+}
+
+.tabs-line button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--orange);
+}
+
+.rail-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 220px;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+
+.rail-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tall photo card with the name on the photo */
+.xcard {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 20px;
+  color: #fff;
+  scroll-snap-align: start;
+  background: linear-gradient(160deg, #FFB27A, #D9581C);
+}
+
+.xcard > a {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px;
+}
+
+.xcard img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.xcard:hover img {
+  transform: scale(1.05);
+}
+
+.xcard > a::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgba(18, 9, 3, 0.55) 65%, rgba(18, 9, 3, 0.88) 100%);
+}
+
+.xcard-body {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 3px 12px rgba(0, 0, 0, 0.3);
+}
+
+.xcard-body {
+  position: relative;
+  z-index: 2;
+}
+
+.xcard-type {
+  font-size: 0.74rem;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.xcard h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.xcard-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin-top: 4px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.xcard-facts .open {
+  color: #9FF0C2;
+}
+
+.xcard-facts .closed {
+  color: #FFC0C0;
+}
+
+.xcard-why {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  max-width: calc(100% - 64px);
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Save star on photo cards */
+.star {
+  position: absolute;
+  z-index: 3;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: #A8968A;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.star svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.star.on {
+  color: #F5B400;
+}
+
+.star.on svg {
+  fill: #F5B400;
+}
+
+.star:active {
+  transform: scale(0.88);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #FBEFE3 25%, #FFF6EE 50%, #FBEFE3 75%) !important;
+  background-size: 300% 100% !important;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -150% 0;
+  }
+}
+
+.notice {
+  grid-column: 1 / -1;
+  padding: 18px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.notice b {
+  color: var(--ink);
+}
+
+
+/* ---------- 12. TIPS ---------- */
+
+.tips {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tip {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.tip-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.tip-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--peach);
+  color: var(--orange-deep);
+}
+
+.tip-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.tip h3 {
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.tip p {
+  margin-top: 4px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #5E4B3D;
+}
+
+.tip-tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.72rem;
+  background: #F2ECE6;
+  color: var(--muted);
+}
+
+.tip-tag.money { background: #E8F7EE; color: var(--green); }
+.tip-tag.move { background: #FFE6D6; color: #C2511A; }
+.tip-tag.season { background: #FFF3CF; color: #8A6500; }
+.tip-tag.heads { background: #FDECEC; color: #B4303A; }
+.tip-tag.you { background: var(--orange); color: #fff; }
+
+#moreTips .i {
+  transition: transform 0.4s;
+}
+
+#moreTips:hover .i {
+  transform: rotate(90deg);
+}
+
+
+/* ---------- 14. INTERESTS SHEET ---------- */
+
+.sheet {
+  width: min(560px, 100% - 24px);
+  max-height: calc(100svh - 32px);
+  margin: auto;
+  padding: 28px;
+  border: 0;
+  border-radius: 28px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(42, 27, 16, 0.3);
+}
+
+.sheet::backdrop {
+  background: rgba(42, 27, 16, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.sheet[open] {
+  animation: sheet-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+
+.sheet-title {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.55rem;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.sheet-sub {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.sheet-h3 {
+  margin: 22px 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.interest-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  border: 1.5px solid #F0DFCF;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.interest-opt:hover {
+  border-color: var(--orange-soft);
+}
+
+.opt-icon {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--peach);
+  color: var(--orange-deep);
+}
+
+.opt-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.interest-opt[aria-pressed="true"] {
+  border-color: var(--orange);
+  background: var(--cream);
+}
+
+.interest-opt[aria-pressed="true"] .opt-icon {
+  background: var(--orange);
+  color: #fff;
+}
+
+.interest-opt b {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.interest-opt small {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.segmented.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 10px;
+}
+
+.sheet-error {
+  margin-top: 14px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #C5303A;
+}
+
+.sheet-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+
+/* ---------- 15. TOAST AND FOOTER ---------- */
+
+.home-foot {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.home-foot a {
+  margin-left: 6px;
+  font-weight: 700;
+  color: var(--orange-deep);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  max-width: min(440px, 92vw);
+  padding: 13px 20px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(42, 27, 16, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 16px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+
+/* ---------- 16. RESPONSIVE ---------- */
+
+@media (max-width: 1240px) {
+
+  .bento {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "sunset weather"
+      "must   dates"
+      "around trips"
+      "budget tips";
+  }
+
+  .legend {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tips {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 980px) {
+
+  .bento {
+    grid-template-areas:
+      "sunset weather"
+      "must   dates"
+      "around around"
+      "trips  trips"
+      "budget budget"
+      "tips   tips";
+  }
+
+  .legend {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+
+  .home-wrap {
+    padding-top: 18px;
+  }
+
+  .page-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero {
+    height: 360px;
+    border-radius: 24px;
+  }
+
+  .hero-text {
+    left: 18px;
+    right: 18px;
+    bottom: 76px;
+    max-width: none;
+  }
+
+  .hero-actions {
+    left: 18px;
+    right: auto;
+    bottom: 18px;
+  }
+
+  .hero-loc {
+    top: 18px;
+    right: 16px;
+    font-size: 0;
+    gap: 0;
+  }
+
+  .bento {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "sunset weather"
+      "must   must"
+      "dates  dates"
+      "trips  trips"
+      "around around"
+      "budget budget"
+      "tips   tips";
+    gap: 12px;
+  }
+
+  .card {
+    padding: 18px 16px;
+  }
+
+  .sunset,
+  .weather {
+    padding: 16px 12px;
+  }
+
+  .sun-stage {
+    height: 84px;
+    margin: 0 -12px 8px;
+  }
+
+  .sun {
+    width: 120px;
+    height: 120px;
+    margin-left: -60px;
+  }
+
+  .weather {
+    min-height: 200px;
+  }
+
+  .weather-temp {
+    font-size: 3.2rem;
+  }
+
+  /* Must-see becomes a sideways row on phones */
+  .must-scroll {
+    min-height: 0;
+  }
+
+  .must-list {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+
+  .mcard {
+    width: 230px;
+    height: 260px;
+  }
+
+  .card-head {
+    flex-direction: column;
+  }
+
+  .near-table th:nth-child(2),
+  .near-table td:nth-child(2) {
+    display: none;
+  }
+
+  .trip-photo {
+    width: 84px;
+    height: 84px;
+  }
+
+  .budget-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .legend {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tips {
+    grid-template-columns: 1fr;
+  }
+
+  .rail-row {
+    grid-auto-columns: 190px;
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+
+  .interest-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sheet {
+    padding: 22px 18px;
+  }
+}
+
+
+/* ---------- 17. ACCESSIBILITY ---------- */
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.hero :focus-visible,
+.budget-result :focus-visible {
+  outline-color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
+
+@media (max-width: 860px) {
+  .sunset {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-actions {
+    gap: 6px;
+  }
+
+  .glass-btn {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 10px;
+  }
+
+  .sun-extra {
+    font-size: 0.7rem;
+    padding: 3px 9px;
+  }
+}
+
+
+
+/* =====================================================================
+   LAYOUT v8: shorter calendar with My trips under it,
+   Good to know next to the budget
+   ===================================================================== */
+
+/* Calendar: smaller days and one line for travelers and the button */
+.dates .cal {
+  margin-top: 8px;
+}
+
+.dates .cal-head {
+  margin-bottom: 2px;
+}
+
+.dates .cal-week span {
+  padding: 3px 0;
+}
+
+.dates .cal-grid {
+  row-gap: 2px;
+}
+
+.dates .cal-day {
+  height: 30px;
+  font-size: 0.8rem;
+}
+
+.dates .cal-day span {
+  width: 28px;
+  height: 28px;
+}
+
+.dates .cal-day.in::before,
+.dates .cal-day.start.has-end::before,
+.dates .cal-day.end::before {
+  top: 1px;
+  bottom: 1px;
+}
+
+.dates .dates-foot {
+  padding-top: 10px;
+}
+
+.dates .dates-summary {
+  margin-bottom: 8px;
+  font-size: 0.86rem;
+}
+
+.dates-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dates-actions .stepper button {
+  width: 26px;
+  height: 26px;
+}
+
+.dates-people {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.dates-actions .btn {
+  flex: 1;
+  min-width: 0;
+  margin-left: auto;
+  padding-inline: 12px;
+  white-space: nowrap;
+}
+
+/* My trips: fits under the calendar, the list scrolls inside */
+.trips {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.trips .card-head {
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.trips .trip-list {
+  flex: 1;
+  min-height: 0;
+  max-height: 330px;
+  overflow-y: auto;
+  margin-right: -8px;
+  padding-right: 8px;
+  scrollbar-width: thin;
+}
+
+.trips .trip {
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.trips .trip-photo {
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+}
+
+.trips .trip-title {
+  font-size: 0.92rem;
+}
+
+.trips .trip-line {
+  font-size: 0.78rem;
+}
+
+/* Good to know as a card next to the budget */
+.tips-card {
+  grid-area: tips;
+  display: flex;
+  flex-direction: column;
+}
+
+.tips-card .card-head .chip-btn {
+  flex: none;
+}
+
+.tips-card .tips {
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tips-card .tip {
+  padding: 16px;
+  border: 0;
+  background: var(--cream);
+}
+
+@media (max-width: 1240px) {
+  .tips-card .tips {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 980px) {
+  .tips-card .tips {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .tips-card .tips {
+    grid-template-columns: 1fr;
+  }
+
+  .trips .trip-list {
+    max-height: none;
+  }
+}
+
+/* Narrow My trips column: status and price on their own neat lines */
+.trips .trip-foot {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 4px 8px;
+}
+
+.trips .trip-cost {
+  white-space: nowrap;
+  font-size: 0.86rem;
+}
+
+.trips .trip-status {
+  font-size: 0.72rem;
+}

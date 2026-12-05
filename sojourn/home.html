@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Sojourn – Home</title>
+  <meta name="theme-color" content="#FF8A3D">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Sojourn">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="shell.css">
+</head>
+
+<body class="home-page">
+
+  <!-- ================= TOP BAR (same as the map page) ================= -->
+  <header class="topbar">
+    <a href="home.html" class="logo">Sojourn.</a>
+
+    <div class="top-right">
+      <div class="user-chip">
+        <span class="avatar" id="avatar">S</span>
+        <span class="user-name" id="userName">Guest</span>
+      </div>
+      <button type="button" class="btn-ghost" id="logoutBtn">Log out</button>
+    </div>
+  </header>
+
+  <!-- The side bar is added here by shell.js -->
+
+
+  <main class="home-main">
+    <div class="home-wrap">
+
+      <!-- ================= GREETING ================= -->
+      <header class="page-head">
+        <div>
+          <h1 class="hello" id="hello">Good afternoon</h1>
+          <p class="moment" id="moment">Let's plan your time in New York.</p>
+        </div>
+
+        <div class="head-actions">
+          <button type="button" class="chip-btn" id="locateBtn">
+            <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+            <span id="placeLabel">Near Times Square</span>
+          </button>
+          <button type="button" class="chip-btn" id="editInterests">
+            <svg class="i" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+            Your interests
+          </button>
+        </div>
+      </header>
+
+
+      <!-- ================= PHOTO BANNER ================= -->
+      <section class="hero" id="hero" aria-roledescription="carousel" aria-label="New York icons">
+
+        <div class="hero-slides" id="heroSlides">
+          <div class="hero-empty" aria-hidden="true">
+            <svg viewBox="0 0 600 220" preserveAspectRatio="xMidYMax slice">
+              <g fill="#fff" opacity="0.35">
+                <rect x="20" y="120" width="50" height="100" rx="3"/><rect x="80" y="70" width="56" height="150" rx="3"/>
+                <rect x="146" y="140" width="40" height="80" rx="3"/><rect x="196" y="40" width="60" height="180" rx="3"/>
+                <rect x="214" y="18" width="24" height="22"/><rect x="224" y="0" width="4" height="18"/>
+                <rect x="266" y="100" width="50" height="120" rx="3"/><rect x="326" y="130" width="40" height="90" rx="3"/>
+                <rect x="376" y="80" width="58" height="140" rx="3"/><rect x="444" y="120" width="44" height="100" rx="3"/>
+                <rect x="498" y="60" width="52" height="160" rx="3"/><rect x="560" y="130" width="40" height="90" rx="3"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- =====================================================
+               BANNER PHOTOS: YOUR OWN PICTURES GO HERE
+               1. Put your photo in the folder  images/banner
+               2. Write its file name in  src="images/banner/..."
+               Each <figure> is one slide. Copy one to add a slide,
+               delete one to remove it. The text comes from:
+                 data-name  = big title
+                 data-area  = small orange label
+                 data-why   = line under the title
+                 data-lat / data-lng = where "Open on map" goes
+                 data-credit (optional) = "Photo: ..." in the corner
+               If a photo is missing, the slide shows the drawn
+               skyline with the name, so nothing breaks.
+               ===================================================== -->
+
+          <figure class="hero-slide"
+                  data-name="Statue of Liberty" data-area="Liberty Island"
+                  data-why="A gift from France in 1886. Ferries leave from Battery Park."
+                  data-lat="40.6892" data-lng="-74.0445">
+            <img src="images/banner/statue-of-liberty.jpg" alt="Statue of Liberty">
+          </figure>
+
+          <figure class="hero-slide"
+                  data-name="Empire State Building" data-area="Midtown"
+                  data-why="The Art Deco icon, with an open-air deck on the 86th floor."
+                  data-lat="40.7484" data-lng="-73.9857">
+            <img src="images/banner/empire-state-building.jpg" alt="Empire State Building">
+          </figure>
+
+          <figure class="hero-slide"
+                  data-name="Summit One Vanderbilt" data-area="Midtown"
+                  data-why="Experience breathtaking 360-degree views of New York City from a spectacular observation deck above Manhattan."
+                  data-lat="40.7527" data-lng="-73.9772">
+            <img src="images/banner/summit-one-vanderbilt.jpg" alt="Summit One Vanderbilt">
+          </figure>
+
+          <figure class="hero-slide"
+                  data-name="Central Park" data-area="Manhattan"
+                  data-why="843 acres of lawns, lakes and bridges in the middle of the city."
+                  data-lat="40.7740" data-lng="-73.9708">
+            <img src="images/banner/central-park.png" alt="Central Park">
+          </figure>
+
+          <figure class="hero-slide"
+                  data-name="Brooklyn Bridge" data-area="Brooklyn and Manhattan"
+                  data-why="Walk across from Manhattan for the classic skyline view."
+                  data-lat="40.7061" data-lng="-73.9969">
+            <img src="images/banner/brooklyn-bridge.jpg" alt="Brooklyn Bridge">
+          </figure>
+
+          <figure class="hero-slide"
+                  data-name="Times Square" data-area="Midtown"
+                  data-why="Bright screens, Broadway theaters and the New Year's Eve ball."
+                  data-lat="40.7580" data-lng="-73.9855">
+            <img src="images/banner/times-square.jpg" alt="Times Square">
+          </figure>
+
+          <figure class="hero-slide"
+                  data-name="Chrysler Building" data-area="Midtown"
+                  data-why="The Art Deco spire that lights up the Midtown skyline."
+                  data-lat="40.7516" data-lng="-73.9755">
+            <img src="images/banner/chrysler-building.jpg" alt="Chrysler Building">
+          </figure>
+
+        </div>
+
+        <span class="hero-loc">
+          New York, USA
+          <svg class="i" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+
+        <div class="hero-text">
+          <span class="hero-tag" id="heroTag">New York icon</span>
+          <h2 id="heroTitle">New York City</h2>
+          <p id="heroWhy">Five boroughs, 472 subway stations and something worth seeing on every block.</p>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="glass-btn" id="heroPrev" aria-label="Previous place">
+            <svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="glass-btn" id="heroNext" aria-label="Next place">
+            <svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button type="button" class="glass-btn" id="heroSave" aria-label="Save this place">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1z"/></svg>
+          </button>
+          <button type="button" class="glass-btn" id="heroShare" aria-label="Share this place">
+            <svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+          </button>
+          <a class="glass-btn wide" id="heroOpen" href="app.html">
+            Open on map
+            <svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+
+        <span class="hero-credit" id="heroCredit"></span>
+      </section>
+
+
+      <!-- ================= DASHBOARD CARDS ================= -->
+      <div class="bento">
+
+        <!-- Trending places around NYC (scrolls inside the card) -->
+        <article class="card must" id="trending" aria-labelledby="mustTitle">
+          <h2 id="mustTitle">Trending around NYC</h2>
+          <p class="card-sub">Where New Yorkers and visitors are heading this season, in every borough.</p>
+          <div class="must-scroll">
+            <div class="must-list" id="mustList"></div>
+          </div>
+        </article>
+
+        <!-- Sunset -->
+        <article class="card sunset" aria-labelledby="sunsetTitle">
+          <div class="sun-stage" aria-hidden="true">
+            <span class="sun-glow"></span>
+            <span class="sun" id="sun"></span>
+          </div>
+          <h2 id="sunsetTitle">Sunset in New York</h2>
+          <p class="card-sub" id="sunsetNote">Watch the sky turn to magic</p>
+          <p class="sun-extra" id="sunsetExtra"></p>
+        </article>
+
+        <!-- Weather -->
+        <article class="card weather" id="weatherCard" aria-labelledby="weatherTitle">
+          <div class="sky" id="sky" aria-hidden="true"></div>
+          <div class="weather-text">
+            <h2 id="weatherTitle">Today's weather</h2>
+            <p class="card-sub" id="weatherLine">Loading the forecast…</p>
+          </div>
+          <p class="weather-temp" id="weatherTemp">–</p>
+          <p class="weather-range" id="weatherRange"></p>
+        </article>
+
+        <!-- Dates -->
+        <article class="card dates" id="dates" aria-labelledby="datesTitle">
+          <h2 id="datesTitle">Choose your New York dates</h2>
+          <p class="card-sub">Tap the day you arrive, then the day you leave.</p>
+
+          <div class="cal">
+            <div class="cal-head">
+              <button type="button" class="cal-nav" id="calPrev" aria-label="Previous month">
+                <svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <strong id="calMonth">November 2026</strong>
+              <button type="button" class="cal-nav" id="calNext" aria-label="Next month">
+                <svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+            <div class="cal-week" aria-hidden="true">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+
+          <div class="dates-foot">
+            <p class="dates-summary" id="datesSummary">No dates chosen yet</p>
+            <div class="dates-actions">
+              <div class="stepper" data-stepper="tripTravelers" aria-label="Travelers">
+                <button type="button" data-step="-1" aria-label="One fewer traveler">−</button>
+                <output id="tripTravelers">2</output>
+                <button type="button" data-step="1" aria-label="One more traveler">+</button>
+              </div>
+              <span class="dates-people">travelers</span>
+              <button type="button" class="btn btn-orange" id="planTrip" disabled>Plan this trip</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Around you: live map + nearby picks -->
+        <article class="card around" aria-labelledby="aroundTitle">
+          <div class="card-head">
+            <div>
+              <h2 id="aroundTitle">Around you right now</h2>
+              <p class="card-sub" id="aroundSub">Your four best picks and the nearest subway.</p>
+            </div>
+            <a class="text-link" href="app.html">Open full map</a>
+          </div>
+
+          <div class="mini-map">
+            <div id="miniMap"></div>
+            <div class="mini-map-empty" id="miniMapEmpty">
+              <span>The map appears here once your Google key is set in config.js.</span>
+            </div>
+          </div>
+
+          <table class="near-table">
+            <thead>
+              <tr>
+                <th scope="col">Place</th>
+                <th scope="col">Type</th>
+                <th scope="col">Walk</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="nearRows">
+              <tr><td colspan="4" class="muted">Finding places near you…</td></tr>
+            </tbody>
+          </table>
+
+          <p class="near-subway" id="nearSubway"></p>
+        </article>
+
+        <!-- Trips -->
+        <article class="card trips" id="trips" aria-labelledby="tripsTitle">
+          <div class="card-head">
+            <div>
+              <h2 id="tripsTitle">My trips</h2>
+              <p class="card-sub">Trips you planned for New York.</p>
+            </div>
+            <div class="toggle-pill" role="tablist" aria-label="Trips">
+              <button type="button" role="tab" data-trips="recent">Recent</button>
+              <button type="button" role="tab" data-trips="upcoming">Upcoming</button>
+            </div>
+          </div>
+          <ul class="trip-list" id="tripList"></ul>
+        </article>
+
+        <!-- Budget -->
+        <article class="card budget" id="budget" aria-labelledby="budgetTitle">
+          <h2 id="budgetTitle">Budget planner</h2>
+          <p class="card-sub">Estimate your stay and keep spending under control.</p>
+
+          <div class="segmented" id="bStyle" role="radiogroup" aria-label="Travel style">
+            <button type="button" role="radio" data-style="budget">Budget</button>
+            <button type="button" role="radio" data-style="comfort">Standard</button>
+            <button type="button" role="radio" data-style="luxury">Luxury</button>
+          </div>
+          <p class="style-note" id="styleNote"></p>
+
+          <div class="budget-fields">
+            <div class="b-field">
+              <span>Travelers</span>
+              <div class="stepper" data-stepper="bTravelers">
+                <button type="button" data-step="-1" aria-label="One fewer traveler">−</button>
+                <output id="bTravelers">2</output>
+                <button type="button" data-step="1" aria-label="One more traveler">+</button>
+              </div>
+            </div>
+            <div class="b-field">
+              <span>Nights</span>
+              <div class="stepper" data-stepper="bNights">
+                <button type="button" data-step="-1" aria-label="One fewer night">−</button>
+                <output id="bNights">4</output>
+                <button type="button" data-step="1" aria-label="One more night">+</button>
+              </div>
+            </div>
+            <label class="b-field">
+              <span>Month</span>
+              <select id="bMonth" class="select"></select>
+            </label>
+            <label class="b-field">
+              <span>Flight per person</span>
+              <span class="money-input"><span>$</span><input id="bFlight" type="number" min="0" step="10" inputmode="numeric" placeholder="0"></span>
+            </label>
+          </div>
+
+          <div class="budget-result" aria-live="polite">
+            <div class="result-top">
+              <div>
+                <p class="result-label">Estimated total</p>
+                <p class="result-total" id="bTotal">$0</p>
+              </div>
+              <p class="result-split" id="bSplit"></p>
+            </div>
+            <div class="stack" id="bStack" aria-hidden="true"></div>
+            <ul class="legend" id="bLegend"></ul>
+          </div>
+
+          <p class="result-note">
+            Approximate 2026 New York prices in US dollars. Two people share a room, hotel taxes and an
+            18–20% restaurant tip are included. Real prices change with dates and how early you book.
+          </p>
+        </article>
+
+        <!-- Good to know (next to the budget) -->
+        <article class="card tips-card" aria-labelledby="tipsTitle">
+          <div class="card-head">
+            <div>
+              <h2 id="tipsTitle">Good to know</h2>
+              <p class="card-sub" id="tipsSub">What New Yorkers would tell you, with new tips every day.</p>
+            </div>
+            <button type="button" class="chip-btn" id="moreTips">
+              <svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5"/></svg>
+              Other tips
+            </button>
+          </div>
+          <ul class="tips" id="tipList"></ul>
+        </article>
+
+      </div>
+
+
+      <footer class="home-foot">
+        Place details from Google. Weather from Open-Meteo. Stations from the MTA.
+        <a href="terms.html">Terms and Privacy</a>
+      </footer>
+
+    </div>
+  </main>
+
+
+  <!-- ================= INTERESTS (first visit + "Your interests") ================= -->
+  <dialog class="sheet" id="interestDialog" aria-labelledby="sheetTitle">
+    <form method="dialog" id="interestForm">
+
+      <h2 class="sheet-title" id="sheetTitle">What do you enjoy?</h2>
+      <p class="sheet-sub">Pick at least two. Your home page and the For you tab use these.</p>
+
+      <div class="interest-grid" id="interestGrid"></div>
+
+      <h3 class="sheet-h3">Are you visiting or do you live here?</h3>
+      <div class="segmented two" id="travelerType" role="radiogroup" aria-label="Visiting or local">
+        <button type="button" data-type="visitor" role="radio">Visiting New York</button>
+        <button type="button" data-type="local" role="radio">I live here</button>
+      </div>
+
+      <p class="sheet-error" id="sheetError" hidden>Pick at least two interests.</p>
+
+      <div class="sheet-actions">
+        <button type="button" class="btn-ghost" id="sheetCancel">Cancel</button>
+        <button type="submit" class="btn btn-orange">Save interests</button>
+      </div>
+
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="shell.js"></script>
+  <script src="home.js"></script>
+  <script src="install.js"></script>
+</body>
+</html>

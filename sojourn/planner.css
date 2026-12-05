@@ -1,0 +1,1017 @@
+/* =========================================================================
+   SOJOURN — Sojo, the day planner (planner.js)
+   ========================================================================= */
+
+/* ---------- The avatar ---------- */
+
+.sojo-avatar {
+  position: relative;
+  width: var(--size, 40px);
+  height: var(--size, 40px);
+  flex: none;
+  display: inline-block;
+}
+
+.sojo-face {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 8px rgba(224, 90, 18, 0.32));
+}
+
+.sojo-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sojo-blink 5.5s infinite;
+}
+
+.sojo-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sojo-twinkle 3.2s ease-in-out infinite;
+}
+
+/* A soft ring that turns while Sojo is working */
+.sojo-orbit {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.sojo-avatar.thinking .sojo-orbit {
+  border-color: #FF8A3D transparent #FFC98F transparent;
+  animation: sojo-spin 1.1s linear infinite;
+}
+
+.sojo-avatar.thinking .sojo-eyes {
+  animation: sojo-look 1.8s ease-in-out infinite;
+}
+
+@keyframes sojo-blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.12); }
+}
+
+@keyframes sojo-twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(0.6) rotate(45deg); opacity: 0.7; }
+}
+
+@keyframes sojo-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sojo-look {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(-2.5px); }
+  65% { transform: translateX(2.5px); }
+}
+
+
+/* ---------- The "Plan my day" button ---------- */
+
+.sojo-fab {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 44;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px 8px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: #2A1B10;
+  color: #fff;
+  text-align: left;
+  font-family: 'Manrope', system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 14px 34px rgba(42, 27, 16, 0.34), 0 0 0 4px rgba(255, 138, 61, 0.18);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.sojo-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(42, 27, 16, 0.38), 0 0 0 6px rgba(255, 138, 61, 0.24);
+}
+
+.sojo-fab:focus-visible,
+.sojo-mini:focus-visible {
+  outline: 3px solid #FF8A3D;
+  outline-offset: 3px;
+}
+
+.sojo-fab-text strong {
+  display: block;
+  font-family: 'Sora', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.sojo-fab-text small {
+  font-size: 0.74rem;
+  color: #FFC98F;
+}
+
+.sojo-fab[hidden],
+.sojo-mini[hidden],
+.sojo-panel[hidden] {
+  display: none;
+}
+
+/* Small bar while the map is being looked at */
+.sojo-mini {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 44;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 18px 6px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #2A1B10;
+  font: 700 0.88rem 'Manrope', system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(42, 27, 16, 0.25);
+}
+
+
+/* ---------- The panel ---------- */
+
+.sojo-panel {
+  position: fixed;
+  top: 84px;
+  right: 24px;
+  bottom: 24px;
+  z-index: 45;
+  width: min(420px, calc(100vw - 48px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 26px;
+  background: #FFFCF8;
+  box-shadow: 0 30px 70px rgba(42, 27, 16, 0.28), 0 0 0 1px rgba(240, 223, 207, 0.9);
+  font-family: 'Manrope', system-ui, sans-serif;
+  color: #2A1B10;
+  animation: sojo-in 0.28s ease-out;
+}
+
+@keyframes sojo-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.sojo-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px 14px 16px;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 201, 143, 0.55), transparent 55%),
+    linear-gradient(180deg, #FFF1E3, #FFF8F1);
+  border-bottom: 1px solid #F3E2D2;
+}
+
+.sojo-head-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.sojo-head-text strong {
+  display: block;
+  font-family: 'Sora', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1.08rem;
+}
+
+.sojo-status {
+  display: block;
+  font-size: 0.78rem;
+  color: #7A6657;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sojo-icon-btn {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #5A4636;
+  cursor: pointer;
+}
+
+.sojo-icon-btn:hover {
+  background: rgba(255, 138, 61, 0.15);
+  color: #F2701D;
+}
+
+.sojo-icon-btn .i {
+  width: 18px;
+  height: 18px;
+}
+
+/* The conversation */
+.sojo-thread {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 16px 12px;
+  scroll-behavior: smooth;
+}
+
+.sojo-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  animation: sojo-rise 0.25s ease-out;
+}
+
+@keyframes sojo-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.sojo-row.me {
+  justify-content: flex-end;
+}
+
+.sojo-row.card {
+  display: block;
+  padding-left: 38px;
+}
+
+.sojo-row.card.wide {
+  padding-left: 0;
+}
+
+.sojo-bubble {
+  max-width: 88%;
+  padding: 11px 14px;
+  border-radius: 18px 18px 18px 6px;
+  background: #FFF0E2;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.sojo-bubble p + p {
+  margin-top: 8px;
+}
+
+.sojo-bubble.me {
+  border-radius: 18px 18px 6px 18px;
+  background: #2A1B10;
+  color: #fff;
+}
+
+.sojo-soft {
+  color: #7A6657;
+  font-size: 0.84rem;
+}
+
+/* Example messages */
+.sojo-ideas {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.sojo-idea {
+  padding: 8px 13px;
+  border: 1.5px solid #F0DFCF;
+  border-radius: 14px;
+  background: #fff;
+  text-align: left;
+  font: 600 0.84rem 'Manrope', system-ui, sans-serif;
+  color: #2A1B10;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.sojo-idea:hover {
+  border-color: #FF8A3D;
+  background: #FFF6EE;
+}
+
+/* Setup card */
+.sojo-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #F0DFCF;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.sojo-label {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: #7A6657;
+}
+
+.sojo-times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.sojo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 0.76rem;
+  color: #7A6657;
+}
+
+.sojo-field select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1.5px solid #F0DFCF;
+  border-radius: 12px;
+  background: #FFF8F1;
+  font: 600 0.88rem 'Manrope', system-ui, sans-serif;
+  color: #2A1B10;
+}
+
+.sojo-field select:focus {
+  outline: none;
+  border-color: #FF8A3D;
+}
+
+.sojo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sojo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px 6px 9px;
+  border: 1.5px solid #F0DFCF;
+  border-radius: 999px;
+  background: #fff;
+  font: 700 0.8rem 'Manrope', system-ui, sans-serif;
+  color: #5A4636;
+  cursor: pointer;
+}
+
+.sojo-chip .i {
+  width: 15px;
+  height: 15px;
+}
+
+.sojo-chip[aria-pressed="true"] {
+  border-color: #FF8A3D;
+  background: #FF8A3D;
+  color: #fff;
+}
+
+.sojo-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FF9A52, #F2701D);
+  color: #fff;
+  font: 700 0.92rem 'Manrope', system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(242, 112, 29, 0.3);
+}
+
+.sojo-primary:hover {
+  background: #F2701D;
+}
+
+.sojo-primary .i {
+  width: 17px;
+  height: 17px;
+}
+
+.sojo-secondary {
+  width: 100%;
+  padding: 11px 16px;
+  border: 1.5px solid #F0DFCF;
+  border-radius: 999px;
+  background: #fff;
+  font: 700 0.88rem 'Manrope', system-ui, sans-serif;
+  color: #2A1B10;
+  cursor: pointer;
+}
+
+.sojo-secondary:hover {
+  border-color: #FF8A3D;
+}
+
+.sojo-link {
+  align-self: center;
+  padding: 4px;
+  border: 0;
+  background: none;
+  font: 700 0.84rem 'Manrope', system-ui, sans-serif;
+  color: #F2701D;
+  cursor: pointer;
+}
+
+/* What Sojo is doing, ticked off one by one */
+.sojo-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.sojo-steps li {
+  position: relative;
+  padding-left: 24px;
+  color: #2A1B10;
+}
+
+.sojo-steps li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #FFC98F;
+  border-top-color: #F2701D;
+  animation: sojo-spin 0.8s linear infinite;
+}
+
+.sojo-steps li.done {
+  color: #7A6657;
+}
+
+.sojo-steps li.done::before {
+  border: 0;
+  background: #2FA866 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 9px no-repeat;
+  animation: none;
+}
+
+
+/* ---------- The plan ---------- */
+
+.sojo-plan {
+  overflow: hidden;
+  border: 1px solid #F0DFCF;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(120, 60, 10, 0.08);
+  transition: opacity 0.2s;
+}
+
+.sojo-plan.updating {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.sojo-plan-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px 12px;
+  background: linear-gradient(135deg, #2A1B10, #4A2E1A);
+  color: #fff;
+}
+
+.sojo-plan-head h3 {
+  font-family: 'Sora', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1.02rem;
+  line-height: 1.3;
+}
+
+.sojo-plan-head span {
+  font-size: 0.78rem;
+  color: #F4D9C2;
+}
+
+.sojo-sun {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px 4px 7px;
+  border-radius: 999px;
+  background: rgba(255, 138, 61, 0.22);
+  color: #FFC98F !important;
+  font-weight: 700;
+}
+
+.sojo-sun .i {
+  width: 15px;
+  height: 15px;
+}
+
+/* Timeline: times on the left, a line joining the stops */
+.sojo-timeline {
+  list-style: none;
+  position: relative;
+  padding: 14px 14px 6px;
+}
+
+.sojo-timeline::before {
+  content: "";
+  position: absolute;
+  left: 75px;
+  top: 26px;
+  bottom: 28px;
+  border-left: 2px dashed #F3CBA9;
+}
+
+.sojo-timeline > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.sojo-time {
+  padding-top: 2px;
+  text-align: right;
+  font-weight: 800;
+  font-size: 0.76rem;
+  color: #2A1B10;
+  white-space: nowrap;
+}
+
+.sojo-start {
+  padding: 2px 0;
+}
+
+.sojo-start::after {
+  content: "";
+  position: absolute;
+  left: 57px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2.5px solid #2A1B10;
+}
+
+.sojo-start-text {
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: #7A6657;
+}
+
+.sojo-leg {
+  grid-template-columns: 1fr !important;
+  margin: 6px 0 6px 69px;
+  display: flex !important;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  font-size: 0.74rem;
+  color: #F2701D;
+}
+
+.sojo-leg.walk { color: #9A7A60; }
+.sojo-leg.bus { color: #1F5FB8; }
+
+.sojo-leg .i {
+  width: 14px;
+  height: 14px;
+  padding: 1px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.sojo-leg em {
+  font-style: normal;
+  font-weight: 600;
+  color: #7A6657;
+}
+
+.sojo-stop-card {
+  min-width: 0;
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #F3E2D2;
+  border-radius: 16px;
+  background: #FFFCF8;
+}
+
+.sojo-photo {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex: none;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(150deg, #FFC98F, #F2701D);
+  cursor: pointer;
+}
+
+.sojo-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.sojo-photo.has-photo img {
+  opacity: 1;
+}
+
+.sojo-num {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #F2701D;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.68rem;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.sojo-stop-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.sojo-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 0.7rem;
+  color: #F2701D;
+}
+
+.sojo-kind .i {
+  width: 13px;
+  height: 13px;
+}
+
+.sojo-stop-info strong {
+  display: block;
+  margin-top: 1px;
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+
+.sojo-stop-info small {
+  display: block;
+  font-size: 0.74rem;
+  color: #7A6657;
+}
+
+.sojo-why {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #4A3A2D;
+}
+
+.sojo-stop-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.sojo-stop-tools button {
+  padding: 3px 10px;
+  border: 1px solid #F0DFCF;
+  border-radius: 999px;
+  background: #fff;
+  font: 700 0.72rem 'Manrope', system-ui, sans-serif;
+  color: #5A4636;
+  cursor: pointer;
+}
+
+.sojo-stop-tools button:hover {
+  border-color: #FF8A3D;
+  color: #F2701D;
+}
+
+.sojo-start.end {
+  margin-top: 8px;
+}
+
+.sojo-start.end::after {
+  background: #2A1B10;
+}
+
+.sojo-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px 14px;
+}
+
+
+/* ---------- Writing to Sojo ---------- */
+
+.sojo-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid #F3E2D2;
+  background: #fff;
+}
+
+.sojo-input {
+  flex: 1;
+  min-height: 44px;
+  max-height: 120px;
+  padding: 11px 14px;
+  border: 1.5px solid #F0DFCF;
+  border-radius: 22px;
+  background: #FFF8F1;
+  font: 500 0.9rem/1.4 'Manrope', system-ui, sans-serif;
+  color: #2A1B10;
+  resize: none;
+}
+
+.sojo-input:focus {
+  outline: none;
+  border-color: #FF8A3D;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 138, 61, 0.15);
+}
+
+.sojo-send {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #F2701D;
+  color: #fff;
+  cursor: pointer;
+}
+
+.sojo-send:hover {
+  background: #2A1B10;
+}
+
+.sojo-send .i {
+  width: 20px;
+  height: 20px;
+}
+
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 860px) {
+  .sojo-fab {
+    right: 14px;
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+    padding: 6px;
+  }
+
+  .sojo-fab .sojo-fab-text small {
+    display: none;
+  }
+
+  .sojo-fab-text {
+    padding-right: 10px;
+  }
+
+  .sojo-mini {
+    right: 14px;
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .sojo-panel {
+    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    border-radius: 0;
+    z-index: 60;
+  }
+
+  .sojo-head {
+    padding-top: calc(14px + env(safe-area-inset-top, 0px));
+  }
+
+  .sojo-composer {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .sojo-row.card {
+    padding-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sojo-eyes,
+  .sojo-spark,
+  .sojo-avatar.thinking .sojo-orbit,
+  .sojo-avatar.thinking .sojo-eyes,
+  .sojo-panel,
+  .sojo-row {
+    animation: none;
+  }
+}
+
+/* Phones: a round Sojo button only, and out of the way while a place,
+   a route or the share form is open */
+@media (max-width: 860px) {
+  .sojo-fab {
+    padding: 5px;
+  }
+
+  .sojo-fab .sojo-fab-text {
+    display: none;
+  }
+
+  body:has(.details:not([hidden])) .sojo-fab,
+  body:has(.details:not([hidden])) .sojo-mini {
+    display: none;
+  }
+}
+
+
+/* Numbered stops use the route colour, to match the route on the map */
+.sojo-num {
+  background: #B3123A;
+}
+
+
+/* Gemini's tip under a stop */
+.sojo-tip {
+  display: flex;
+  gap: 5px;
+  margin-top: 5px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: #FFF3E6;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: #6A4A30;
+}
+
+.sojo-tip .i {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin-top: 1px;
+  color: #F2701D;
+}
+
+
+/* ---------- Options for a stop: slide left and right ---------- */
+
+.sojo-choice {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #F3E2D2;
+  border-radius: 16px;
+  background: #FFFCF8;
+}
+
+.sojo-choice-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 8px 0 12px;
+}
+
+.sojo-choice-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sojo-count {
+  min-width: 74px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.7rem;
+  color: #7A6657;
+}
+
+.sojo-arrow {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #F0DFCF;
+  border-radius: 50%;
+  background: #fff;
+  color: #2A1B10;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.sojo-arrow:hover:not(:disabled) {
+  border-color: #FF8A3D;
+  background: #FF8A3D;
+  color: #fff;
+}
+
+.sojo-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.sojo-arrow .i {
+  width: 15px;
+  height: 15px;
+}
+
+.sojo-track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.sojo-track::-webkit-scrollbar {
+  display: none;
+}
+
+.sojo-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.sojo-badge {
+  display: inline-block;
+  margin-bottom: 2px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #2A1B10;
+  color: #FFC98F;
+  font-weight: 800;
+  font-size: 0.66rem;
+}
+
+.sojo-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 0 10px;
+}
+
+.sojo-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #F0D3BB;
+  cursor: pointer;
+  transition: width 0.2s, background 0.2s;
+}
+
+.sojo-dot[aria-current="true"] {
+  width: 20px;
+  background: #F2701D;
+}

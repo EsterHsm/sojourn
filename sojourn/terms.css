@@ -1,0 +1,48 @@
+/* SOJOURN – Terms and Privacy page */
+:root{--orange:#FF8A3D;--orange-soft:#FFA25C;--orange-deep:#F2701D;--peach:#FFE9D6;--cream:#FFF8F1;--ink:#2A1B10;--muted:#7A6657;
+--display:'Sora','Segoe UI',system-ui,sans-serif;--body:'Manrope','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{font-family:var(--body);color:var(--ink);background:var(--cream);line-height:1.65}
+.t-hero{position:relative;overflow:hidden;color:#fff;padding:16px 22px 30px;
+background:radial-gradient(circle at 20% 15%,#FFC08A 0,transparent 45%),radial-gradient(circle at 85% 80%,#FF7A29 0,transparent 50%),linear-gradient(160deg,#FFA25C,#FF8A3D 55%,#FF7F2E)}
+.blob{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5),transparent 70%);animation:drift 16s ease-in-out infinite}
+.b1{width:360px;height:360px;top:-120px;left:-90px}.b2{width:420px;height:420px;bottom:-200px;right:-100px;animation-delay:-6s}
+@keyframes drift{50%{transform:translate(36px,-24px) scale(1.1)}}
+.t-logo{position:relative;z-index:2;font:700 1.5rem var(--display);color:#fff;text-decoration:none;letter-spacing:-.03em}
+.t-hero-text{position:relative;z-index:2;max-width:820px;margin:14px auto 0}
+.kicker{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:700;font-size:.78rem;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55)}
+.t-hero h1{font:700 clamp(2.4rem,7vw,3.8rem) var(--display);letter-spacing:-.04em;line-height:1.05;margin:8px 0 6px}
+.t-hero p{font-weight:500;color:#fff;opacity:.96;max-width:60ch;font-size:1.05rem}
+.t-wrap{max-width:820px;margin:0 auto;padding:30px 20px 40px;position:relative;z-index:3}
+.t-toc{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px;position:sticky;top:10px;z-index:5}
+.t-toc a{padding:9px 18px;border-radius:999px;font-weight:700;font-size:.88rem;text-decoration:none;color:var(--orange-deep);background:#fff;box-shadow:0 6px 18px rgba(150,60,0,.14);transition:.2s}
+.t-toc a:hover{background:var(--orange-deep);color:#fff;transform:translateY(-2px)}
+.t-card{background:#fff;border-radius:28px;padding:34px clamp(20px,5vw,44px);box-shadow:0 18px 50px rgba(150,60,0,.1)}
+.updated{color:var(--muted);font-size:.85rem;font-weight:600}
+section{padding-top:22px}
+section+section{margin-top:30px;border-top:1px solid var(--peach);padding-top:34px}
+h2{font:700 1.6rem var(--display);letter-spacing:-.02em;color:var(--orange-deep);margin-bottom:6px}
+h3{font:600 1.02rem var(--display);margin:20px 0 6px}
+p,li{color:#4A3A2D;font-size:.96rem}
+ul{padding-left:22px;display:grid;gap:6px;margin-top:4px}
+li::marker{color:var(--orange)}
+.t-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.t-btn{padding:14px 24px;border-radius:16px;font-weight:700;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--orange-soft),var(--orange-deep));box-shadow:0 12px 24px rgba(242,112,29,.28);transition:.2s}
+.t-btn:hover{transform:translateY(-2px)}
+.t-btn.ghost{color:var(--ink);background:#fff;box-shadow:none;border:1px solid var(--peach)}
+.t-foot{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 20px 34px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Email link in Contact, and hidden buttons */
+.t-mail {
+  font-weight: 700;
+  color: #F2701D;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.t-btn[hidden] {
+  display: none;
+}

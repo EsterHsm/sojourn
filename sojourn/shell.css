@@ -1,0 +1,1066 @@
+/* =========================================================
+   SOJOURN – App shell (shared by home.html and app.html)
+   The same top bar and the same side bar on every page after
+   logging in, so Home and the Map feel like one app.
+   On phones the side bar becomes a bottom tab bar.
+   ========================================================= */
+
+:root {
+  --rail-width: 84px;
+  --topbar-height: 64px;
+}
+
+
+/* ---------- TOP BAR ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(16px, 3vw, 32px);
+  background: #fff;
+  border-bottom: 1px solid #F3E6D9;
+}
+
+.topbar .logo {
+  font-family: 'Sora', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: -0.04em;
+  color: #F2701D;
+  text-decoration: none;
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #FF8A3D;
+  color: #fff;
+  font-weight: 700;
+}
+
+
+/* ---------- SIDE BAR ---------- */
+
+.rail {
+  position: fixed;
+  z-index: 35;
+  top: var(--topbar-height);
+  bottom: 0;
+  left: 0;
+  width: var(--rail-width);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0 20px;
+  background: #fff;
+  border-right: 1px solid #F3E6D9;
+}
+
+.rail-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.rail-item {
+  position: relative;
+  width: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 0 8px;
+  border-radius: 16px;
+  color: #7A6657;
+  font: 700 0.68rem 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.rail-item svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rail-item:hover {
+  background: #FFF4EA;
+  color: #2A1B10;
+}
+
+.rail-item.on {
+  background: #2A1B10;
+  color: #fff;
+}
+
+.rail-item.on:hover {
+  background: #2A1B10;
+}
+
+.rail-badge {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: #FF8A3D;
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 800;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.rail-badge[data-count="0"] {
+  display: none;
+}
+
+/* Everything on the page moves right to make room for the side bar */
+.has-rail .home-main,
+.has-rail .layout {
+  margin-left: var(--rail-width);
+}
+
+.has-rail .details {
+  left: var(--rail-width);
+}
+
+.rail-item:focus-visible {
+  outline: 3px solid #FF8A3D;
+  outline-offset: 2px;
+}
+
+
+/* ---------- PHONES: BOTTOM TAB BAR ---------- */
+
+@media (max-width: 860px) {
+
+  .user-name {
+    display: none;
+  }
+
+  .rail {
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    height: auto;
+    flex-direction: row;
+    padding: 6px;
+    border: 1px solid #F3E6D9;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 14px 40px rgba(120, 60, 10, 0.22);
+  }
+
+  .rail-group {
+    flex: 1;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 2px;
+  }
+
+  /* Help moves to the top bar area on phones */
+  .rail-group.rail-end {
+    display: none;
+  }
+
+  .rail-item {
+    width: auto;
+    flex: 1;
+    max-width: 72px;
+  }
+
+  .rail-item.on {
+    background: #FF8A3D;
+  }
+
+  .rail-item.on:hover {
+    background: #FF8A3D;
+  }
+
+  .has-rail .home-main,
+  .has-rail .layout {
+    margin-left: 0;
+  }
+
+  .has-rail .details {
+    left: 0;
+    padding-bottom: 110px;
+  }
+
+  .has-rail .panel,
+  .has-rail .home-main {
+    padding-bottom: 110px;
+  }
+
+  .toast {
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+
+/* ---------- SETTINGS AND HELP BUTTONS IN THE SIDE BAR ---------- */
+
+button.rail-item {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.user-chip[role="button"] {
+  cursor: pointer;
+  padding: 4px 10px 4px 4px;
+  margin: -4px 0;
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+
+.user-chip[role="button"]:hover {
+  background: #FFF4EA;
+}
+
+
+/* ---------- SETTINGS AND HELP PANELS ---------- */
+
+.shell-dialog {
+  width: min(580px, 100% - 24px);
+  max-height: calc(100svh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 26px;
+  background: #fff;
+  color: #2A1B10;
+  font-family: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  box-shadow: 0 30px 80px rgba(42, 27, 16, 0.3);
+}
+
+.shell-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: shell-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes shell-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+
+.shell-dialog::backdrop {
+  background: rgba(42, 27, 16, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.shell-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 14px;
+  border-bottom: 1px solid #F3E6D9;
+}
+
+.shell-dialog-head h2 {
+  font-family: 'Sora', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.shell-close {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: #FFF4EA;
+  color: #2A1B10;
+  cursor: pointer;
+}
+
+.shell-close svg,
+.shell-close svg path {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.shell-dialog-body {
+  overflow-y: auto;
+  padding: 6px 24px 24px;
+}
+
+.shell-section {
+  padding: 16px 0;
+  border-bottom: 1px solid #F6ECE2;
+}
+
+.shell-section h3 {
+  margin-bottom: 8px;
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.shell-note {
+  font-size: 0.84rem;
+  color: #7A6657;
+}
+
+.shell-section > .shell-note {
+  margin: -4px 0 10px;
+}
+
+.shell-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #FFF8F1;
+}
+
+.shell-avatar {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  color: #fff;
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+.shell-profile strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.shell-profile span {
+  font-size: 0.82rem;
+  color: #7A6657;
+}
+
+.shell-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.shell-row-label {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.shell-input {
+  width: min(230px, 55%);
+  padding: 9px 12px;
+  border: 1.5px solid #F0DFCF;
+  border-radius: 12px;
+  background: #FFF8F1;
+  font: 600 0.9rem 'Manrope', sans-serif;
+  color: #2A1B10;
+}
+
+.shell-input:focus {
+  outline: none;
+  border-color: #FF8A3D;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 138, 61, 0.18);
+}
+
+.shell-swatches {
+  display: flex;
+  gap: 8px;
+}
+
+.shell-swatches button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px #F0DFCF;
+}
+
+.shell-swatches button[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2A1B10;
+}
+
+.shell-choice {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 12px;
+  background: #F6EEE6;
+}
+
+.shell-choice button {
+  padding: 7px 13px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  font: 700 0.84rem 'Manrope', sans-serif;
+  color: #7A6657;
+  cursor: pointer;
+}
+
+.shell-choice button[aria-checked="true"] {
+  background: #fff;
+  color: #2A1B10;
+  box-shadow: 0 2px 8px rgba(42, 27, 16, 0.12);
+}
+
+.shell-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.shell-chips button {
+  padding: 7px 14px;
+  border: 1.5px solid #F0DFCF;
+  border-radius: 999px;
+  background: #fff;
+  font: 700 0.84rem 'Manrope', sans-serif;
+  color: #2A1B10;
+  cursor: pointer;
+}
+
+.shell-chips button[aria-pressed="true"] {
+  border-color: #FF8A3D;
+  background: #FF8A3D;
+  color: #fff;
+}
+
+.shell-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.shell-stats div {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #FFF8F1;
+}
+
+.shell-stats b {
+  display: block;
+  font-family: 'Sora', sans-serif;
+  font-size: 1.15rem;
+}
+
+.shell-stats span {
+  font-size: 0.78rem;
+  color: #7A6657;
+}
+
+.shell-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.shell-button,
+.shell-danger {
+  padding: 9px 16px;
+  border: 1.5px solid #F0DFCF;
+  border-radius: 999px;
+  background: #fff;
+  font: 700 0.86rem 'Manrope', sans-serif;
+  color: #2A1B10;
+  cursor: pointer;
+}
+
+.shell-button:hover {
+  border-color: #FFA25C;
+}
+
+.shell-button.orange {
+  border-color: #FF8A3D;
+  background: #FF8A3D;
+  color: #fff;
+}
+
+.shell-button.dark {
+  border-color: #2A1B10;
+  background: #2A1B10;
+  color: #fff;
+}
+
+.shell-danger {
+  color: #C5303A;
+}
+
+.shell-danger.armed {
+  border-color: #C5303A;
+  background: #C5303A;
+  color: #fff;
+}
+
+.shell-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 18px;
+}
+
+.shell-link {
+  border: 0;
+  background: none;
+  font: 700 0.88rem 'Manrope', sans-serif;
+  color: #F2701D;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.shell-tour-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  color: #fff;
+  background: linear-gradient(135deg, #FFA25C, #F2701D);
+}
+
+.shell-tour-card strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.shell-tour-card span {
+  font-size: 0.86rem;
+  opacity: 0.95;
+}
+
+.shell-tour-card .shell-button.orange {
+  flex: none;
+  border-color: #fff;
+  background: #fff;
+  color: #F2701D;
+}
+
+.shell-guide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.shell-guide div {
+  padding: 14px;
+  border-radius: 16px;
+  background: #FFF8F1;
+}
+
+.shell-step {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: #FF8A3D;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+
+.shell-guide strong {
+  display: block;
+  font-size: 0.94rem;
+}
+
+.shell-guide p {
+  margin-top: 2px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #5E4B3D;
+}
+
+.shell-faq {
+  border-bottom: 1px solid #F6ECE2;
+}
+
+.shell-faq summary {
+  padding: 12px 0;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.shell-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.shell-faq summary::after {
+  content: "+";
+  float: right;
+  font-weight: 800;
+  color: #F2701D;
+}
+
+.shell-faq[open] summary::after {
+  content: "\2212";
+}
+
+.shell-faq p {
+  padding-bottom: 12px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #5E4B3D;
+}
+
+
+/* ---------- GUIDED TOUR ---------- */
+
+/* A ring around the part being explained; the rest of the page dims */
+.tour-ring {
+  position: fixed;
+  z-index: 200;
+  border-radius: 18px;
+  box-shadow: 0 0 0 3px #FF8A3D, 0 0 0 9999px rgba(42, 27, 16, 0.55);
+  pointer-events: none;
+  transition: left 0.3s, top 0.3s, width 0.3s, height 0.3s;
+}
+
+.tour-card {
+  position: fixed;
+  z-index: 201;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #fff;
+  color: #2A1B10;
+  font-family: 'Manrope', sans-serif;
+  box-shadow: 0 20px 50px rgba(42, 27, 16, 0.35);
+  transition: left 0.3s, top 0.3s;
+}
+
+.tour-count {
+  font-weight: 700;
+  font-size: 0.76rem;
+  color: #F2701D;
+}
+
+.tour-card strong {
+  display: block;
+  margin-top: 2px;
+  font-family: 'Sora', sans-serif;
+  font-size: 1.05rem;
+}
+
+.tour-card p {
+  margin-top: 4px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #5E4B3D;
+}
+
+.tour-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tour-buttons .shell-link {
+  margin-right: auto;
+}
+
+@media (max-width: 860px) {
+
+  .shell-dialog-head {
+    padding: 16px 18px 12px;
+  }
+
+  .shell-dialog-body {
+    padding: 4px 18px 20px;
+  }
+
+  .shell-row {
+    flex-wrap: wrap;
+  }
+
+  .shell-input {
+    width: 100%;
+  }
+
+  .shell-guide {
+    grid-template-columns: 1fr;
+  }
+
+  .shell-tour-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-ring,
+  .tour-card,
+  .shell-dialog[open] {
+    transition: none;
+    animation: none;
+  }
+}
+
+
+/* Profile picture and email */
+.shell-avatar.has-photo,
+.avatar.has-photo {
+  color: transparent;
+}
+
+.shell-profile small {
+  display: block;
+  margin-top: 2px;
+}
+
+.shell-muted {
+  font-size: 0.78rem;
+  color: #7A6657;
+}
+
+.shell-photo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.shell-button.ghost {
+  background: transparent;
+  color: #7A6657;
+}
+
+.shell-contact a {
+  font-weight: 700;
+  color: #F2701D;
+}
+
+
+/* Help: "Get Sojourn as an app" */
+.shell-app-card {
+  background: linear-gradient(135deg, #2A1B10, #4A2E1A);
+}
+
+.shell-app-card .shell-button {
+  flex: none;
+  border-color: transparent;
+  background: #FF8A3D;
+  color: #fff;
+}
+
+.shell-app-card .shell-button:hover {
+  background: #F2701D;
+}
+
+
+/* Reminder in the top bar while a test location is on */
+.test-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 10px;
+  padding: 6px 12px 6px 9px;
+  border: 1.5px dashed #F2701D;
+  border-radius: 999px;
+  background: #FFF3E6;
+  color: #B5480B;
+  font: 700 0.8rem 'Manrope', system-ui, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.test-badge svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.test-badge:hover {
+  background: #FFE6CC;
+}
+
+@media (max-width: 560px) {
+  .test-badge {
+    padding: 6px;
+    font-size: 0;
+    gap: 0;
+  }
+}
+
+
+/* ---------- My trips ---------- */
+
+.trip-panel-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 22px 12px 14px;
+  text-align: center;
+}
+
+.trip-panel-empty svg {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: 50%;
+  background: #FFF0E2;
+  fill: none;
+  stroke: #F2701D;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trip-panel-empty p {
+  max-width: 320px;
+  font-size: 0.86rem;
+  color: #7A6657;
+}
+
+.trip-panel-card {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding: 14px 14px 14px 14px;
+  border: 1px solid #F3E2D2;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.trip-panel-card.now {
+  border-color: #FF8A3D;
+  box-shadow: 0 0 0 3px rgba(255, 138, 61, 0.15);
+}
+
+.trip-panel-card.past {
+  opacity: 0.75;
+}
+
+.trip-tile {
+  width: 56px;
+  height: 62px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #F0DFCF;
+}
+
+.trip-tile span {
+  width: 100%;
+  padding: 2px 0;
+  background: #F2701D;
+  color: #fff;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.7rem;
+}
+
+.trip-tile b {
+  margin-top: 4px;
+  font-family: 'Sora', system-ui, sans-serif;
+  font-size: 1.35rem;
+  color: #2A1B10;
+}
+
+.trip-panel-info {
+  flex: 1;
+  min-width: 0;
+  padding-right: 22px;
+}
+
+.trip-panel-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.trip-panel-top strong {
+  font-size: 0.95rem;
+}
+
+.trip-state {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #FFF0E2;
+  color: #B5480B;
+  font-weight: 800;
+  font-size: 0.72rem;
+}
+
+.trip-panel-card.now .trip-state {
+  background: #2FA866;
+  color: #fff;
+}
+
+.trip-panel-info > small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: #7A6657;
+}
+
+.trip-days {
+  display: flex;
+  gap: 5px;
+  margin-top: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.trip-day {
+  min-width: 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 0;
+  border-radius: 10px;
+  background: #FFF8F1;
+  border: 1px solid #F3E2D2;
+}
+
+.trip-day small {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #7A6657;
+}
+
+.trip-day b {
+  font-size: 0.86rem;
+}
+
+.trip-day.today {
+  border-color: #F2701D;
+  background: #F2701D;
+  color: #fff;
+}
+
+.trip-day.today small {
+  color: #FFE3CC;
+}
+
+.trip-day.gone {
+  opacity: 0.45;
+}
+
+.trip-hint {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: #7A6657;
+}
+
+.trip-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.trip-panel-actions .shell-button {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.trip-remove {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #7A6657;
+  cursor: pointer;
+}
+
+.trip-remove svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.trip-remove:hover {
+  background: #FDE6E1;
+  color: #A3321B;
+}
+
+.trip-remove.armed {
+  background: #A3321B;
+  color: #fff;
+}
+
+.trip-add {
+  text-decoration: none;
+}

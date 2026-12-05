@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Terms and Privacy – Sojourn</title>
+  <meta name="theme-color" content="#FF8A3D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="terms.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Sojourn">
+</head>
+<body>
+
+  <header class="t-hero">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <a href="index.html" class="t-logo">Sojourn.</a>
+    <div class="t-hero-text">
+      <span class="kicker">Legal</span>
+      <h1>Terms and Privacy</h1>
+      <p>Plain-language rules for using Sojourn and how we look after your information.</p>
+    </div>
+  </header>
+
+  <main class="t-wrap">
+
+    <nav class="t-toc" aria-label="On this page">
+      <a href="#terms">Terms of use</a>
+      <a href="#privacy">Privacy policy</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <article class="t-card">
+
+      <p class="updated">Last updated: November 15, 2026</p>
+
+      <section id="terms">
+        <h2>Terms of use</h2>
+
+        <h3>1. About Sojourn</h3>
+        <p>Sojourn is a city companion that helps you discover places, see transit stops and save favourites. It was built as a school project, so some features may change or stop working without notice.</p>
+
+        <h3>2. Your account</h3>
+        <ul>
+          <li>You need a name, a valid email address and a password of at least 8 characters.</li>
+          <li>Keep your password private. You are responsible for what happens under your account.</li>
+          <li>Give us true information and do not create an account for someone else.</li>
+        </ul>
+
+        <h3>3. Using the app</h3>
+        <ul>
+          <li>Use Sojourn only for lawful, personal purposes.</li>
+          <li>Do not try to break, overload or gain access to parts of the service that are not meant for you.</li>
+          <li>Do not copy or resell the app or its content.</li>
+        </ul>
+
+        <h3>4. Maps, places and transit information</h3>
+        <p>Place details, ratings, opening hours and photos come from Google, and subway station data comes from the MTA open data portal. This information may be wrong or out of date. Always check opening times and routes before you travel. Sojourn is not responsible for closed places, delays or changed routes.</p>
+
+        <h3>5. No guarantees</h3>
+        <p>Sojourn is provided "as is", without promises that it will always be available or error free. To the extent the law allows, the team is not liable for losses that come from using the app.</p>
+
+        <h3>6. Ending your use</h3>
+        <p>You can stop using Sojourn at any time. We may suspend an account that breaks these terms.</p>
+
+        <h3>7. Changes</h3>
+        <p>We may update these terms. The date at the top of this page shows when they last changed. Continuing to use Sojourn after a change means you accept the new version.</p>
+      </section>
+
+      <section id="privacy">
+        <h2>Privacy policy</h2>
+
+        <h3>What we collect</h3>
+        <ul>
+          <li><b>Account details:</b> your name, email address and a scrambled (hashed) version of your password. We never store your password in plain text.</li>
+          <li><b>Your location, only when you ask:</b> if you press "Near me", your browser asks for permission first. Without permission, the app uses an example location instead.</li>
+          <li><b>Things you save:</b> favourites, trips and profile choices are stored in your own browser, not on our server.</li>
+        </ul>
+
+        <h3>How we use it</h3>
+        <ul>
+          <li>To create your account, log you in and greet you by name.</li>
+          <li>To show places and stops near the part of the map you are looking at.</li>
+          <li>We do not sell your information and we do not send you advertising.</li>
+        </ul>
+
+        <h3>Who else sees it</h3>
+        <p>To show maps and places, your browser sends map positions and search areas to Google (Maps and Places). Google handles that data under its own privacy policy. Your email and password are never shared with Google.</p>
+
+        <h3>Where it is kept</h3>
+        <p>Account details are saved in the project's MySQL database. Favourites, trips and the signed-in name are kept in your browser's local storage, so clearing your browser data or pressing "Log out" removes the signed-in name from your device.</p>
+
+        <h3>Your choices</h3>
+        <ul>
+          <li>You can edit your name from your profile.</li>
+          <li>You can deny location access in your browser and still use the app.</li>
+          <li>To have your account deleted, contact the team using the details below.</li>
+        </ul>
+
+        <h3>Security</h3>
+        <p>We take reasonable steps to protect your details, such as hashing passwords. No online service is completely secure, so please choose a strong, unique password.</p>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>Questions about these terms or your information, or found a problem? Email us at <a href="mailto:sojourn@gmail.com?subject=Sojourn%20question" class="t-mail">sojourn@gmail.com</a> and we will get back to you.</p>
+      </section>
+
+    </article>
+
+    <!-- Logged in: back to the map or home. Not logged in: back to sign up. -->
+    <div class="t-actions">
+      <a href="app.html" class="t-btn" data-when="in">Back to the map</a>
+      <a href="home.html" class="t-btn ghost" data-when="in">Home page</a>
+      <a href="signup.html" class="t-btn" data-when="out">Back to sign up</a>
+      <a href="index.html" class="t-btn ghost" data-when="out">Sojourn home</a>
+    </div>
+
+    <script>
+      (function () {
+        let loggedIn = false;
+        try { loggedIn = Boolean(JSON.parse(localStorage.getItem("sojournUser"))); } catch (error) {}
+        Array.prototype.forEach.call(document.querySelectorAll("[data-when]"), function (link) {
+          link.hidden = link.getAttribute("data-when") !== (loggedIn ? "in" : "out");
+        });
+      })();
+    </script>
+
+  </main>
+
+  <footer class="t-foot">© <span id="year"></span> Sojourn. Made for the curious.</footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="install.js"></script>
+</body>
+</html>

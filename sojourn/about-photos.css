@@ -1,0 +1,123 @@
+/* ================= ABOUT PHOTO STACK ================= */
+
+.about-top {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 48px;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.about-photos {
+  position: relative;
+  height: 340px;
+}
+
+/* soft orange glow behind the photos */
+.about-photos::before {
+  content: "";
+  position: absolute;
+  inset: 8% 6%;
+  background: radial-gradient(circle, rgba(255, 138, 61, 0.28), transparent 70%);
+  filter: blur(30px);
+  z-index: 0;
+}
+
+.photo {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #FFD2B0, #FF8A3D);
+  border: 4px solid #FFFFFF;
+  box-shadow: 0 18px 40px rgba(255, 110, 20, 0.22);
+  z-index: 1;
+  animation: photoFloat 6s ease-in-out infinite;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-main {
+  width: 62%;
+  height: 78%;
+  left: 0;
+  top: 11%;
+  transform: rotate(-3deg);
+  z-index: 2;
+}
+
+.photo-top {
+  width: 42%;
+  height: 46%;
+  right: 2%;
+  top: 0;
+  transform: rotate(4deg);
+  animation-delay: -2s;
+}
+
+.photo-bottom {
+  width: 44%;
+  height: 46%;
+  right: 0;
+  bottom: 0;
+  transform: rotate(-2deg);
+  animation-delay: -4s;
+}
+
+/* white place label on each photo */
+.photo figcaption {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1F1F1F;
+  line-height: 1.2;
+}
+
+.photo figcaption strong {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.photo figcaption small {
+  font-size: 0.7rem;
+  color: #FF6A00;
+  font-weight: 600;
+}
+
+@keyframes photoFloat {
+  0%, 100% { margin-top: 0; }
+  50%      { margin-top: -8px; }
+}
+
+/* ---------- Tablet and phone ---------- */
+
+@media (max-width: 860px) {
+
+  .about-top {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about-photos {
+    height: 300px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .photo {
+    animation: none;
+  }
+
+}

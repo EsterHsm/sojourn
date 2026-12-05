@@ -1,0 +1,928 @@
+/* =========================================================
+   SOJOURN – Sign up / Log in page styles
+   Works together with style.css (colours, fonts, buttons, chips)
+   Sections: 1 Layout | 2 Brand panel | 3 Form card | 4 Fields
+             5 Buttons and extras | 6 Success | 7 Responsive
+   ========================================================= */
+
+
+/* ---------- 1. LAYOUT ---------- */
+
+.auth-page {
+  background: #fff;
+}
+
+/* Makes the "hidden" attribute always win over other display rules */
+[hidden] {
+  display: none !important;
+}
+
+.auth {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: 100svh;
+}
+
+
+/* ---------- 2. BRAND PANEL (left side) ---------- */
+
+.auth-side {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 36px clamp(28px, 5vw, 72px);
+  color: #fff;
+  background:
+    radial-gradient(circle at 15% 12%, #FFC08A 0, transparent 45%),
+    radial-gradient(circle at 90% 90%, #FF7A29 0, transparent 55%),
+    linear-gradient(160deg, #FFA25C, #FF8A3D 55%, #FF7F2E);
+}
+
+.back-link {
+  position: relative;
+  z-index: 3;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.back-link:hover {
+  transform: translateX(-3px);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.back-link .i {
+  width: 18px;
+  height: 18px;
+}
+
+.side-content {
+  position: relative;
+  z-index: 3;
+}
+
+/* Overrides the large hero size from style.css */
+.side-brand {
+  font-size: clamp(3.4rem, 8vw, 7rem);
+  margin-bottom: 18px;
+}
+
+.side-headline {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  max-width: none;
+}
+
+.rotator {
+  display: inline-block;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+.rotator.hide {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.side-text {
+  margin-top: 18px;
+  max-width: 40ch;
+  font-size: 1.05rem;
+  opacity: 0.95;
+}
+
+.side-foot {
+  position: relative;
+  z-index: 3;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* Five small city postage stamps, shown one under the other */
+
+.postcards {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  right: 4%;
+  width: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.postcard {
+  --x: 0px;
+  --r: -3deg;
+  position: relative;
+  width: 118px;
+  transform: translateX(var(--x)) rotate(var(--r));
+  /* the shadow follows the zig-zag stamp edge */
+  filter: drop-shadow(0 10px 14px rgba(150, 60, 0, 0.28));
+  transition: transform 0.6s cubic-bezier(0.25, 0.9, 0.3, 1), filter 0.6s;
+  /* stamps pop in one after another when the page opens */
+  animation: card-in 0.7s cubic-bezier(0.25, 0.9, 0.3, 1) backwards;
+  animation-delay: calc(var(--i) * 0.18s);
+}
+
+/* Zig-zag so they do not sit in a straight line */
+
+.postcard:nth-child(even) {
+  --x: -46px;
+  --r: 3deg;
+}
+
+.postcard:nth-child(3) {
+  --x: -18px;
+  --r: -1.5deg;
+}
+
+/* The price printed on each stamp */
+
+.postcard:nth-child(1) { --value: "10¢"; }
+.postcard:nth-child(2) { --value: "20¢"; }
+.postcard:nth-child(3) { --value: "30¢"; }
+.postcard:nth-child(4) { --value: "40¢"; }
+.postcard:nth-child(5) { --value: "50¢"; }
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateX(50px) rotate(8deg) scale(0.85);
+  }
+}
+
+/* The stamp that is "on" right now lifts up and straightens */
+
+.postcard.active {
+  z-index: 5;
+  transform: translateX(calc(var(--x) - 16px)) rotate(0deg) scale(1.16);
+  filter: drop-shadow(0 18px 24px rgba(150, 60, 0, 0.42));
+}
+
+/* Paper of the stamp with a row of little holes along every edge */
+
+.pc-inner {
+  position: relative;
+  padding: 12px 12px 10px;
+  background: #FFFDF7;
+  color: var(--ink);
+  animation: card-float 5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -1.1s);
+
+  -webkit-mask:
+    radial-gradient(circle at 50% 0, transparent 4px, #000 4.5px) 0 0 / 12px 100% round no-repeat,
+    radial-gradient(circle at 50% 100%, transparent 4px, #000 4.5px) 0 0 / 12px 100% round no-repeat,
+    radial-gradient(circle at 0 50%, transparent 4px, #000 4.5px) 0 0 / 100% 12px no-repeat round,
+    radial-gradient(circle at 100% 50%, transparent 4px, #000 4.5px) 0 0 / 100% 12px no-repeat round;
+  -webkit-mask-composite: source-in, source-in, source-in;
+
+  mask:
+    radial-gradient(circle at 50% 0, transparent 4px, #000 4.5px) 0 0 / 12px 100% round no-repeat,
+    radial-gradient(circle at 50% 100%, transparent 4px, #000 4.5px) 0 0 / 12px 100% round no-repeat,
+    radial-gradient(circle at 0 50%, transparent 4px, #000 4.5px) 0 0 / 100% 12px no-repeat round,
+    radial-gradient(circle at 100% 50%, transparent 4px, #000 4.5px) 0 0 / 100% 12px no-repeat round;
+  mask-composite: intersect, intersect, intersect;
+}
+
+@keyframes card-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* The picture, with a thin double frame like a real stamp */
+
+.pc-art {
+  position: relative;
+  height: 0;
+  padding-bottom: 72%;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px #FFFDF7, 0 0 0 3px var(--orange-deep);
+}
+
+.pc-art svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Price in the corner of the picture */
+
+.pc-art::after {
+  content: var(--value);
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  z-index: 2;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.72rem;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Real city photo on top of the drawing (the drawing stays as a backup) */
+
+.pc-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.pc-art-1 {
+  background: linear-gradient(160deg, #FFC08A, #FF8A3D);
+}
+
+.pc-art-2 {
+  background: linear-gradient(160deg, #FFB070, #F2701D);
+}
+
+.pc-art-3 {
+  background: linear-gradient(160deg, #FFD0A6, #FF9A4D);
+}
+
+.pc-art-4 {
+  background: linear-gradient(160deg, #FFB87F, #FF7F2E);
+}
+
+.pc-art-5 {
+  background: linear-gradient(160deg, #FFC795, #F98A3A);
+}
+
+/* Country and city, printed under the picture */
+
+.pc-meta {
+  padding: 9px 2px 0;
+}
+
+.pc-meta b {
+  display: block;
+  font-family: var(--display);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+.pc-meta span {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orange-deep);
+}
+
+/* Round postmark over the corner of the stamp */
+
+.stamp {
+  position: absolute;
+  right: -5px;
+  bottom: 3px;
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid rgba(42, 27, 16, 0.42);
+  border-radius: 50%;
+  opacity: 0.8;
+  transform: rotate(-14deg);
+}
+
+.stamp::before {
+  content: "";
+  position: absolute;
+  inset: 9px 3px;
+  background: repeating-linear-gradient(0deg, rgba(42, 27, 16, 0.42) 0 1.5px, transparent 1.5px 5px);
+}
+
+/* Not enough room next to the big text on smaller laptops */
+
+@media (max-width: 1200px) {
+  .postcards {
+    display: none;
+  }
+}
+
+@media (max-height: 760px) {
+  .postcard {
+    width: 100px;
+  }
+}
+
+
+/* ---------- 3. FORM CARD (right side) ---------- */
+
+.auth-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background: #fff;
+}
+
+.auth-card {
+  width: min(420px, 100%);
+}
+
+.auth-logo {
+  display: inline-block;
+  margin-bottom: 26px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.7rem;
+  letter-spacing: -0.04em;
+  color: var(--orange-deep);
+}
+
+/* Sign up / Log in switch */
+
+.switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--peach);
+}
+
+.switch-pill {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc(50% - 5px);
+  border-radius: 999px;
+  background: var(--orange);
+  box-shadow: 0 8px 18px rgba(242, 112, 29, 0.35);
+  transition: transform 0.35s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+.switch[data-mode="login"] .switch-pill {
+  transform: translateX(100%);
+}
+
+.switch button {
+  position: relative;
+  z-index: 2;
+  padding: 11px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: 700 0.95rem var(--body);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.switch button.active {
+  color: #fff;
+}
+
+.form-area {
+  animation: rise 0.5s ease;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.auth-title {
+  margin-top: 28px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.8rem;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.auth-sub {
+  margin: 6px 0 24px;
+  color: var(--muted);
+}
+
+
+/* ---------- 4. FIELDS ---------- */
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1.5px solid #F0DFCF;
+  border-radius: 14px;
+  background: var(--cream);
+  color: var(--muted);
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.input-wrap:focus-within {
+  border-color: var(--orange);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 138, 61, 0.18);
+  color: var(--orange-deep);
+}
+
+.input-wrap input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 0;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  font: 500 1rem var(--body);
+  color: var(--ink);
+}
+
+/* Edge and Internet Explorer add their own "show password" eye and clear (x) button.
+   We already have our own eye button, so hide the built-in ones. */
+.input-wrap input::-ms-reveal,
+.input-wrap input::-ms-clear {
+  display: none;
+}
+
+.input-wrap input::placeholder {
+  color: #B5A395;
+}
+
+.eye {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.eye:hover {
+  color: var(--orange-deep);
+}
+
+/* Error messages */
+
+.error {
+  display: none;
+  margin-top: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #D6393F;
+}
+
+.field.invalid .input-wrap {
+  border-color: #E5484D;
+  background: #FFF5F5;
+}
+
+.field.invalid .error,
+.terms-error.show {
+  display: block;
+}
+
+/* Password strength meter */
+
+.strength {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.strength i {
+  flex: 1;
+  max-width: 54px;
+  height: 5px;
+  border-radius: 5px;
+  background: #F0DFCF;
+  transition: background 0.3s;
+}
+
+.strength i.on-1 {
+  background: #E5484D;
+}
+
+.strength i.on-2 {
+  background: #F5A524;
+}
+
+.strength i.on-3 {
+  background: #9BC53D;
+}
+
+.strength i.on-4 {
+  background: #2FA866;
+}
+
+.strength span {
+  margin-left: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Custom checkbox */
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.check input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.check .box {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid #E2CDB8;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.check .box::after {
+  content: "";
+  width: 5px;
+  height: 10px;
+  margin-top: -2px;
+  border: solid #fff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.2s;
+}
+
+.check input:checked + .box {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+.check input:checked + .box::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.check input:focus-visible + .box {
+  box-shadow: 0 0 0 4px rgba(255, 138, 61, 0.3);
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.link {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--orange-deep);
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+
+/* ---------- 5. BUTTONS AND EXTRAS ---------- */
+
+.btn-orange {
+  background: var(--orange);
+  color: #fff;
+  box-shadow: 0 12px 26px rgba(242, 112, 29, 0.35);
+}
+
+.btn-orange:hover {
+  background: var(--orange-deep);
+}
+
+.btn-block {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.terms-error {
+  margin: 6px 0 0;
+}
+
+/* Message from the server (for example "email already registered") */
+
+.form-error {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #FFF0F0;
+  border: 1px solid #F5C6C8;
+  color: #C5303A;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* Loading spinner inside the main button */
+
+.spinner {
+  display: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  animation: spin 0.7s linear infinite;
+}
+
+.btn.loading .spinner {
+  display: block;
+}
+
+.btn.loading .btn-label {
+  display: none;
+}
+
+.btn.loading {
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.notice {
+  min-height: 1.4em;
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Small privacy note under the form */
+
+.privacy {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--cream);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.privacy .i {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  color: var(--orange-deep);
+}
+
+
+/* ---------- 6. SUCCESS VIEW ---------- */
+
+.success {
+  text-align: center;
+  padding-top: 20px;
+  animation: rise 0.5s ease;
+}
+
+.success-icon {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--orange);
+  color: #fff;
+  box-shadow: 0 0 0 12px var(--peach);
+  animation: pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.success-icon .i {
+  width: 40px;
+  height: 40px;
+  stroke-width: 3;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+
+/* ---------- 7. RESPONSIVE ---------- */
+
+@media (max-width: 900px) {
+
+  .auth {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-side {
+    padding: 24px 24px 64px;
+    gap: 18px;
+  }
+
+  .side-foot,
+  .side-text {
+    display: none;
+  }
+
+  .side-brand {
+    font-size: clamp(3rem, 16vw, 4.6rem);
+    margin-bottom: 8px;
+  }
+
+  .auth-main {
+    margin-top: -32px;
+    padding-top: 36px;
+    border-radius: 32px 32px 0 0;
+    position: relative;
+    z-index: 5;
+    align-items: flex-start;
+  }
+
+  .auth-logo {
+    display: none;
+  }
+
+
+  /* ----- City stamps on phones: a small row under the headline ----- */
+
+  .postcards {
+    display: flex;
+    order: 1;
+    position: static;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .postcard,
+  .postcard:nth-child(even),
+  .postcard:nth-child(3) {
+    --x: 0px;
+    --r: -2deg;
+    flex: 1 1 0;
+    max-width: 72px;
+    width: auto;
+    filter: drop-shadow(0 6px 8px rgba(150, 60, 0, 0.28));
+  }
+
+  .postcard:nth-child(even) {
+    --r: 2deg;
+  }
+
+  /* The lit-up stamp lifts up instead of sliding sideways */
+  .postcard.active {
+    transform: translateY(-5px) rotate(0deg) scale(1.1);
+    filter: drop-shadow(0 12px 14px rgba(150, 60, 0, 0.4));
+  }
+
+  .pc-inner {
+    padding: 8px 8px 6px;
+
+    -webkit-mask:
+      radial-gradient(circle at 50% 0, transparent 2.5px, #000 3px) 0 0 / 8px 100% round no-repeat,
+      radial-gradient(circle at 50% 100%, transparent 2.5px, #000 3px) 0 0 / 8px 100% round no-repeat,
+      radial-gradient(circle at 0 50%, transparent 2.5px, #000 3px) 0 0 / 100% 8px no-repeat round,
+      radial-gradient(circle at 100% 50%, transparent 2.5px, #000 3px) 0 0 / 100% 8px no-repeat round;
+    -webkit-mask-composite: source-in, source-in, source-in;
+
+    mask:
+      radial-gradient(circle at 50% 0, transparent 2.5px, #000 3px) 0 0 / 8px 100% round no-repeat,
+      radial-gradient(circle at 50% 100%, transparent 2.5px, #000 3px) 0 0 / 8px 100% round no-repeat,
+      radial-gradient(circle at 0 50%, transparent 2.5px, #000 3px) 0 0 / 100% 8px no-repeat round,
+      radial-gradient(circle at 100% 50%, transparent 2.5px, #000 3px) 0 0 / 100% 8px no-repeat round;
+    mask-composite: intersect, intersect, intersect;
+  }
+
+  .pc-art {
+    padding-bottom: 80%;
+    box-shadow: 0 0 0 1px #FFFDF7, 0 0 0 2px var(--orange-deep);
+  }
+
+  .pc-art::after {
+    top: 2px;
+    right: 3px;
+    font-size: 0.5rem;
+  }
+
+  .pc-meta {
+    padding: 5px 0 0;
+  }
+
+  .pc-meta b {
+    font-size: 0.46rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* Too small to read on a phone, so only the city name stays */
+  .pc-meta span,
+  .stamp {
+    display: none;
+  }
+}
+
+
+/* ---------- 8. COUNTDOWN TO THE HOME FEED ---------- */
+
+.countdown {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.countdown-track {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--peach);
+}
+
+.countdown-track span {
+  display: block;
+  height: 100%;
+  background: var(--orange);
+  transform-origin: left;
+  animation: countdown 5s linear forwards;
+}
+
+@keyframes countdown {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.countdown p {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.countdown .link {
+  margin-top: 4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
